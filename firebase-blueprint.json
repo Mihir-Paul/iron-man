@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profile",
+      "description": "Information about the system administrator.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "preferences": {
+          "type": "object",
+          "properties": {
+            "voiceEnabled": { "type": "boolean" },
+            "theme": { "type": "string" },
+            "aiName": { "type": "string" }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email"]
+    },
+    "missions": {
+      "title": "Mission / Task",
+      "description": "A mission or objective for the Jarvis system to track.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "in-progress", "completed", "failed"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "deadline": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "authorUid": { "type": "string" }
+      },
+      "required": ["title", "status", "priority", "authorUid"]
+    },
+    "chat_history": {
+      "title": "Chat Message",
+      "description": "Historical message between user and Jarvis.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "uid": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "content": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "content", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "users",
+      "description": "User profiles and settings."
+    },
+    "/missions/{missionId}": {
+      "schema": "missions",
+      "description": "System missions and objectives."
+    },
+    "/users/{userId}/chat_history/{messageId}": {
+      "schema": "chat_history",
+      "description": "User-specific chat logs."
+    }
+  }
+}

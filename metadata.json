@@ -1,0 +1,8 @@
+{
+  "name": "Jarvis AI Assistant",
+  "description": "A high-fidelity Jarvis-inspired AI OS with voice synthesis, persistent memory, and integrated system controls.",
+  "requestFramePermissions": [
+    "microphone",
+    "geolocation"
+  ]
+}
